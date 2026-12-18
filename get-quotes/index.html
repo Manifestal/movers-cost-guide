@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Moving Quotes in North Carolina | Movers Cost Guide</title>
+<meta name="description" content="Request moving quotes from North Carolina movers. Tell us where you're moving from and to, your date and home size — we share your request with up to 3 movers serving your area.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://moverscostguide.com/get-quotes/">
+<style>
+body{font-family:Georgia,serif;margin:0;color:#1c2420;background:#faf8f3;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:34px;line-height:1.15;margin:8px 0 12px}
+.kicker{font-family:Arial,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#1e6b4a}
+form{background:#fff;border:1px solid #ddd6c7;border-radius:14px;padding:24px;margin-top:22px}
+label{display:block;font-family:Arial,sans-serif;font-size:14px;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9b2a2;border-radius:8px;font-size:16px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14.5px}
+.consent input{width:auto;margin-top:4px}
+button{margin-top:22px;background:#1e6b4a;color:#fff;border:0;border-radius:10px;padding:14px 26px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+button:disabled{opacity:.55}
+.note{font-size:14px;color:#4c554f}
+#status{margin-top:16px;font-weight:700}
+a{color:#1e6b4a}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kicker">MoversCostGuide.com · North Carolina</p>
+<h1>Get moving quotes</h1>
+<p>Tell us about your move and we&rsquo;ll share your request with <strong>up to 3 movers</strong> serving your area so they can quote you directly. Compare at least three written estimates before you book — and check licensing and insurance in writing.</p>
+<p class="note">Want a ballpark first? Use the <a href="https://moverscostguide.com/">free moving cost calculator</a> or browse the <a href="https://moverscostguide.com/directory/">NC movers directory</a>.</p>
+<form id="leadform">
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+<div class="row">
+<div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+<div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+</div>
+<label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
+<div class="row">
+<div><label for="from">Moving from (city, ZIP)</label><input id="from" name="moving_from" required placeholder="Greensboro, 27401"></div>
+<div><label for="to">Moving to (city, ZIP)</label><input id="to" name="moving_to" required placeholder="Charlotte, 28202"></div>
+</div>
+<div class="row">
+<div><label for="date">Move date (approx.)</label><input id="date" name="move_date" type="date"></div>
+<div><label for="size">Home size</label>
+<select id="size" name="home_size">
+<option>Studio / 1 bedroom</option><option selected>2 bedrooms</option><option>3 bedrooms</option><option>4+ bedrooms</option><option>Office / commercial</option><option>Just a few items</option>
+</select></div>
+</div>
+<label for="details">Anything movers should know? (stairs, piano, packing, storage…)</label>
+<textarea id="details" name="details" rows="3"></textarea>
+<div class="consent">
+<input id="consent" type="checkbox" required>
+<label for="consent" style="margin:0;font-weight:400">I agree that MoversCostGuide.com may share my contact details and move information with up to 3 moving companies serving my area, and that those companies may contact me by phone, text, or email about my move. See our <a href="https://moverscostguide.com/privacy/">privacy page</a>.</label>
+</div>
+<button id="submitbtn" type="submit">Request my quotes</button>
+<p id="status" role="status"></p>
+</form>
+<p class="note">No spam and no obligation — you choose which movers to talk to. If a mover can&rsquo;t serve your route, we&rsquo;ll tell you rather than sell your details around.</p>
+</div>
+<script>
+document.getElementById('leadform').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('submitbtn'), st=document.getElementById('status');
+  var f=new FormData(e.target);
+  if(f.get('_honey')) return;
+  btn.disabled=true; st.textContent='Sending…';
+  var payload={
+    name:f.get('name'), phone:f.get('phone'), email:f.get('email'),
+    moving_from:f.get('moving_from'), moving_to:f.get('moving_to'),
+    move_date:f.get('move_date'), home_size:f.get('home_size'), details:f.get('details'),
+    consent:'Yes — share with up to 3 movers, contact by phone/text/email',
+    source_page: location.href,
+    _subject:'New moving quote request — '+f.get('moving_from')+' to '+f.get('moving_to'),
+    _template:'table', _captcha:'false'
+  };
+  try{
+    var r=await fetch('https://formsubmit.co/ajax/smithpaj5@gmail.com',{
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)});
+    var j=await r.json();
+    if(j.success==='true'||j.success===true){
+      st.textContent='Got it — your request is in. Movers serving your area will contact you directly. Compare written estimates before booking.';
+      e.target.reset();
+    }else{
+      st.textContent='Something went wrong sending that. Please try again in a minute.';
+      btn.disabled=false;
+    }
+  }catch(err){
+    st.textContent='Something went wrong sending that. Please try again in a minute.';
+    btn.disabled=false;
+  }
+});
+</script>
+</body>
+</html>
