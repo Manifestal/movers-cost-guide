@@ -1,0 +1,8 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/directory/index.html", "destination": "/directory/", "permanent": true },
+    { "source": "/:slug/index.html", "destination": "/:slug/", "permanent": true }
+  ]
+}
